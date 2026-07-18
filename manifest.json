@@ -1,0 +1,18 @@
+{
+  "name": "Mobcut — Montage Vidéo Pro",
+  "short_name": "Mobcut",
+  "description": "Application de montage vidéo professionnelle avec filtres esthétiques, transitions, sous-titres auto et auto-montage IA",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0f",
+  "theme_color": "#0a0a0f",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' style='stop-color:%23a855f7'/><stop offset='50%25' style='stop-color:%23ec4899'/><stop offset='100%25' style='stop-color:%23f97316'/></linearGradient></defs><rect x='8' y='8' width='64' height='64' rx='16' fill='url(%23g)'/><polygon points='32,24 32,56 56,40' fill='white'/></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

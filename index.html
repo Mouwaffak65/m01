@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0a0a0f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Mobcut — Montage Vidéo Pro</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Splash Screen -->
+    <div id="splash" class="screen active">
+      <div class="splash-content">
+        <div class="splash-logo">
+          <svg viewBox="0 0 80 80" class="logo-svg">
+            <defs>
+              <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#a855f7"/>
+                <stop offset="50%" style="stop-color:#ec4899"/>
+                <stop offset="100%" style="stop-color:#f97316"/>
+              </linearGradient>
+            </defs>
+            <rect x="8" y="8" width="64" height="64" rx="16" fill="url(#logoGrad)"/>
+            <polygon points="32,24 32,56 56,40" fill="white"/>
+          </svg>
+        </div>
+        <h1 class="splash-title">Mobcut</h1>
+        <p class="splash-sub">Montage Vidéo Pro</p>
+        <div class="splash-loader">
+          <div class="loader-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Home Screen -->
+    <div id="home" class="screen">
+      <div class="home-header">
+        <div class="header-left">
+          <h1 class="app-title">Mobcut</h1>
+          <span class="app-badge">PRO</span>
+        </div>
+        <button class="btn-icon" onclick="navigateTo('settings')">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4m0 14v4M4.22 4.22l2.83 2.83m9.9 9.9l2.83 2.83M1 12h4m14 0h4M4.22 19.78l2.83-2.83m9.9-9.9l2.83-2.83"/></svg>
+        </button>
+      </div>
+
+      <div class="home-content">
+        <!-- New Project -->
+        <div class="project-card new-project" onclick="navigateTo('editor')">
+          <div class="project-card-icon">
+            <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="24" cy="24" r="20" stroke-dasharray="4 4"/>
+              <line x1="24" y1="16" x2="24" y2="32"/>
+              <line x1="16" y1="24" x2="32" y2="24"/>
+            </svg>
+          </div>
+          <h3>Nouveau Projet</h3>
+          <p>Créez un montage personnalisé</p>
+        </div>
+
+        <!-- Auto Montage -->
+        <div class="project-card auto-project" onclick="navigateTo('automontage')">
+          <div class="project-card-icon auto-icon">
+            <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M8 12h32M8 24h32M8 36h32"/>
+              <circle cx="16" cy="12" r="3" fill="currentColor"/>
+              <circle cx="32" cy="24" r="3" fill="currentColor"/>
+              <circle cx="24" cy="36" r="3" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3>Auto Montage</h3>
+          <p>IA génère votre montage</p>
+        </div>
+
+        <!-- Recent Projects -->
+        <div class="section-title">
+          <h2>Projets Récents</h2>
+        </div>
+        <div id="recentProjects" class="recent-grid">
+          <div class="empty-state">
+            <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5">
+              <rect x="6" y="6" width="36" height="36" rx="4"/>
+              <polygon points="20,16 20,32 34,24"/>
+            </svg>
+            <p>Aucun projet récent</p>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="section-title">
+          <h2>Actions Rapides</h2>
+        </div>
+        <div class="quick-actions">
+          <button class="quick-btn" onclick="openFilePicker('video')">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10,9 10,15 15,12"/></svg>
+            <span>Importer Vidéo</span>
+          </button>
+          <button class="quick-btn" onclick="openFilePicker('audio')">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span>Ajouter Musique</span>
+          </button>
+          <button class="quick-btn" onclick="navigateTo('automontage')">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            <span>Auto Montage</span>
+          </button>
+          <button class="quick-btn" onclick="navigateTo('editor'); setTimeout(()=>showPanel('subtitles'),500)">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="6" y1="16" x2="14" y2="16"/></svg>
+            <span>Sous-titres</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Editor Screen -->
+    <div id="editor" class="screen">
+      <div class="editor-header">
+        <button class="btn-back" onclick="navigateTo('home')">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15,18 9,12 15,6"/></svg>
+        </button>
+        <h2 class="editor-title">Éditeur</h2>
+        <button class="btn-export" onclick="exportProject()">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Exporter
+        </button>
+      </div>
+
+      <!-- Video Preview -->
+      <div class="preview-container">
+        <div class="preview-wrapper" id="previewWrapper">
+          <video id="videoPlayer" playsinline></video>
+          <canvas id="previewCanvas"></canvas>
+          <div id="subtitleOverlay" class="subtitle-overlay"></div>
+          <div id="uploadZone" class="upload-zone">
+            <div class="upload-content">
+              <svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="8" y="12" width="48" height="40" rx="4"/>
+                <polygon points="26,24 26,40 42,32"/>
+              </svg>
+              <p>Glissez une vidéo ici</p>
+              <span>ou cliquez pour sélectionner</span>
+              <button class="btn-primary" onclick="openFilePicker('video')">Choisir une Vidéo</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Playback Controls -->
+        <div class="playback-controls" id="playbackControls" style="display:none">
+          <button class="btn-play" id="btnPlay" onclick="togglePlay()">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="white"><polygon points="6,4 6,20 20,12"/></svg>
+          </button>
+          <div class="time-display">
+            <span id="currentTime">00:00</span> / <span id="totalTime">00:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="timeline-container" id="timelineContainer" style="display:none">
+        <div class="timeline-ruler" id="timelineRuler"></div>
+        <div class="timeline-tracks">
+          <div class="track track-video" id="trackVideo">
+            <div class="track-label">Vidéo</div>
+            <div class="track-content" id="trackVideoContent"></div>
+          </div>
+          <div class="track track-audio" id="trackAudio">
+            <div class="track-label">Audio</div>
+            <div class="track-content" id="trackAudioContent"></div>
+          </div>
+          <div class="track track-sub" id="trackSub">
+            <div class="track-label">Texte</div>
+            <div class="track-content" id="trackSubContent"></div>
+          </div>
+        </div>
+        <div class="timeline-playhead" id="playhead"></div>
+      </div>
+
+      <!-- Editor Toolbar -->
+      <div class="editor-toolbar" id="editorToolbar">
+        <button class="tool-btn active" data-panel="trim" onclick="showPanel('trim')">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6-6 6 6"/><path d="M18 15l-6 6-6-6"/></svg>
+          <span>Rogner</span>
+        </button>
+        <button class="tool-btn" data-panel="filters" onclick="showPanel('filters')">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0110 10"/></svg>
+          <span>Filtres</span>
+        </button>
+        <button class="tool-btn" data-panel="transitions" onclick="showPanel('transitions')">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><polyline points="15,8 19,12 15,16"/></svg>
+          <span>Transitions</span>
+        </button>
+        <button class="tool-btn" data-panel="subtitles" onclick="showPanel('subtitles')">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="6" y1="16" x2="14" y2="16"/></svg>
+          <span>Sous-titres</span>
+        </button>
+        <button class="tool-btn" data-panel="audio" onclick="showPanel('audio')">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span>Audio</span>
+        </button>
+        <button class="tool-btn" data-panel="speed" onclick="showPanel('speed')">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+          <span>Vitesse</span>
+        </button>
+        <button class="tool-btn" data-panel="adjust" onclick="showPanel('adjust')">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
+          <span>Ajuster</span>
+        </button>
+        <button class="tool-btn" data-panel="noise" onclick="showPanel('noise')">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/><line x1="2" y1="2" x2="22" y2="22" stroke="red" stroke-width="2"/></svg>
+          <span>Bruit</span>
+        </button>
+      </div>
+
+      <!-- Panels -->
+      <div class="panels-container" id="panelsContainer">
+        <!-- Trim Panel -->
+        <div class="panel active" id="panel-trim">
+          <div class="panel-header">
+            <h3>Rogner & Ajuster</h3>
+          </div>
+          <div class="trim-controls">
+            <div class="trim-slider-container">
+              <div class="trim-slider" id="trimSlider">
+                <div class="trim-track"></div>
+                <div class="trim-handle trim-start" id="trimStart"></div>
+                <div class="trim-handle trim-end" id="trimEnd"></div>
+                <div class="trim-selection" id="trimSelection"></div>
+              </div>
+            </div>
+            <div class="trim-times">
+              <div class="trim-time">
+                <label>Début</label>
+                <span id="trimStartVal">00:00.000</span>
+              </div>
+              <div class="trim-time">
+                <label>Fin</label>
+                <span id="trimEndVal">00:00.000</span>
+              </div>
+              <div class="trim-time">
+                <label>Durée</label>
+                <span id="trimDuration">00:00.000</span>
+              </div>
+            </div>
+            <div class="trim-actions">
+              <button class="btn-secondary" onclick="resetTrim()">Réinitialiser</button>
+              <button class="btn-primary" onclick="applyTrim()">Appliquer Rogner</button>
+            </div>
+          </div>
+          <!-- Crop Controls -->
+          <div class="crop-controls">
+            <h4>Cadrage</h4>
+            <div class="aspect-ratios">
+              <button class="aspect-btn active" data-ratio="free" onclick="setAspectRatio('free')">Libre</button>
+              <button class="aspect-btn" data-ratio="16:9" onclick="setAspectRatio('16:9')">16:9</button>
+              <button class="aspect-btn" data-ratio="9:16" onclick="setAspectRatio('9:16')">9:16</button>
+              <button class="aspect-btn" data-ratio="1:1" onclick="setAspectRatio('1:1')">1:1</button>
+              <button class="aspect-btn" data-ratio="4:3" onclick="setAspectRatio('4:3')">4:3</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters Panel -->
+        <div class="panel" id="panel-filters">
+          <div class="panel-header">
+            <h3>Filtres Esthétiques</h3>
+          </div>
+          <div class="filters-grid" id="filtersGrid">
+            <div class="filter-item active" data-filter="none" onclick="applyFilter('none')">
+              <div class="filter-preview fp-none"><span>Aucun</span></div>
+              <span>Original</span>
+            </div>
+            <div class="filter-item" data-filter="cinematic" onclick="applyFilter('cinematic')">
+              <div class="filter-preview fp-cinematic"><span>🎬</span></div>
+              <span>Cinématique</span>
+            </div>
+            <div class="filter-item" data-filter="vintage" onclick="applyFilter('vintage')">
+              <div class="filter-preview fp-vintage"><span>📷</span></div>
+              <span>Vintage</span>
+            </div>
+            <div class="filter-item" data-filter="moody" onclick="applyFilter('moody')">
+              <div class="filter-preview fp-moody"><span>🌧</span></div>
+              <span>Melancolique</span>
+            </div>
+            <div class="filter-item" data-filter="vibrant" onclick="applyFilter('vibrant')">
+              <div class="filter-preview fp-vibrant"><span>🌈</span></div>
+              <span>Vibrant</span>
+            </div>
+            <div class="filter-item" data-filter="noir" onclick="applyFilter('noir')">
+              <div class="filter-preview fp-noir"><span>🖤</span></div>
+              <span>Noir & Blanc</span>
+            </div>
+            <div class="filter-item" data-filter="warm" onclick="applyFilter('warm')">
+              <div class="filter-preview fp-warm"><span>☀️</span></div>
+              <span>Chaud</span>
+            </div>
+            <div class="filter-item" data-filter="cool" onclick="applyFilter('cool')">
+              <div class="filter-preview fp-cool"><span>❄️</span></div>
+              <span>Froid</span>
+            </div>
+            <div class="filter-item" data-filter="dreamy" onclick="applyFilter('dreamy')">
+              <div class="filter-preview fp-dreamy"><span>✨</span></div>
+              <span>Rêve</span>
+            </div>
+            <div class="filter-item" data-filter="neon" onclick="applyFilter('neon')">
+              <div class="filter-preview fp-neon"><span>💜</span></div>
+              <span>Néon</span>
+            </div>
+            <div class="filter-item" data-filter="pastel" onclick="applyFilter('pastel')">
+              <div class="filter-preview fp-pastel"><span>🌸</span></div>
+              <span>Pastel</span>
+            </div>
+            <div class="filter-item" data-filter="retro" onclick="applyFilter('retro')">
+              <div class="filter-preview fp-retro"><span>📼</span></div>
+              <span>Rétro</span>
+            </div>
+            <div class="filter-item" data-filter="golden" onclick="applyFilter('golden')">
+              <div class="filter-preview fp-golden"><span>🏅</span></div>
+              <span>Golden Hour</span>
+            </div>
+            <div class="filter-item" data-filter="teal" onclick="applyFilter('teal')">
+              <div class="filter-preview fp-teal"><span>🌊</span></div>
+              <span>Teal & Orange</span>
+            </div>
+            <div class="filter-item" data-filter="faded" onclick="applyFilter('faded')">
+              <div class="filter-preview fp-faded"><span>🌫</span></div>
+              <span>Fade</span>
+            </div>
+          </div>
+          <div class="filter-intensity">
+            <label>Intensité</label>
+            <input type="range" id="filterIntensity" min="0" max="100" value="100" oninput="updateFilterIntensity(this.value)">
+            <span id="filterIntensityVal">100%</span>
+          </div>
+        </div>
+
+        <!-- Transitions Panel -->
+        <div class="panel" id="panel-transitions">
+          <div class="panel-header">
+            <h3>Transitions Énergétiques</h3>
+          </div>
+          <div class="transitions-grid" id="transitionsGrid">
+            <div class="transition-item active" data-trans="none" onclick="setTransition('none')">
+              <div class="trans-preview trans-none"></div>
+              <span>Aucune</span>
+            </div>
+            <div class="transition-item" data-trans="glitch" onclick="setTransition('glitch')">
+              <div class="trans-preview trans-glitch"></div>
+              <span>Glitch</span>
+            </div>
+            <div class="transition-item" data-trans="zoom" onclick="setTransition('zoom')">
+              <div class="trans-preview trans-zoom"></div>
+              <span>Zoom In</span>
+            </div>
+            <div class="transition-item" data-trans="spin" onclick="setTransition('spin')">
+              <div class="trans-preview trans-spin"></div>
+              <span>Rotation</span>
+            </div>
+            <div class="transition-item" data-trans="slide-left" onclick="setTransition('slide-left')">
+              <div class="trans-preview trans-slide"></div>
+              <span>Glissement</span>
+            </div>
+            <div class="transition-item" data-trans="flash" onclick="setTransition('flash')">
+              <div class="trans-preview trans-flash"></div>
+              <span>Flash</span>
+            </div>
+            <div class="transition-item" data-trans="shake" onclick="setTransition('shake')">
+              <div class="trans-preview trans-shake"></div>
+              <span>Secousse</span>
+            </div>
+            <div class="transition-item" data-trans="pixelate" onclick="setTransition('pixelate')">
+              <div class="trans-preview trans-pixel"></div>
+              <span>Pixeliser</span>
+            </div>
+            <div class="transition-item" data-trans="wipe" onclick="setTransition('wipe')">
+              <div class="trans-preview trans-wipe"></div>
+              <span>Balayage</span>
+            </div>
+            <div class="transition-item" data-trans="dissolve" onclick="setTransition('dissolve')">
+              <div class="trans-preview trans-dissolve"></div>
+              <span>Fondu</span>
+            </div>
+          </div>
+          <div class="transition-duration">
+            <label>Durée de la transition</label>
+            <input type="range" id="transDuration" min="200" max="2000" value="500" step="100" oninput="updateTransDuration(this.value)">
+            <span id="transDurationVal">0.5s</span>
+          </div>
+          <button class="btn-primary" onclick="insertTransition()" style="margin-top:12px;width:100%">Insérer Transition à la Position</button>
+        </div>
+
+        <!-- Subtitles Panel -->
+        <div class="panel" id="panel-subtitles">
+          <div class="panel-header">
+            <h3>Sous-titres</h3>
+          </div>
+          <div class="subtitle-actions">
+            <button class="btn-primary btn-full" onclick="generateAutoSubtitles()">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/><path d="M12 6v6l4 2"/></svg>
+              Génération Auto des Sous-titres
+            </button>
+          </div>
+          <div class="subtitle-list" id="subtitleList">
+            <div class="empty-state small">
+              <p>Aucun sous-titre. Générez ou ajoutez-en manuellement.</p>
+            </div>
+          </div>
+          <div class="subtitle-add">
+            <div class="subtitle-time-inputs">
+              <input type="text" id="subStartTime" placeholder="Début (ex: 00:01)" class="input-time">
+              <input type="text" id="subEndTime" placeholder="Fin (ex: 00:05)" class="input-time">
+            </div>
+            <textarea id="subText" placeholder="Texte du sous-titre..." class="input-text" rows="2"></textarea>
+            <div class="subtitle-style-row">
+              <select id="subStyle" class="input-select">
+                <option value="default">Style Par Défaut</option>
+                <option value="bold">Gras</option>
+                <option value="shadow">Avec Ombre</option>
+                <option value="outline">Contour</option>
+                <option value="box">Fond Noir</option>
+                <option value="neon">Néon</option>
+              </select>
+              <input type="color" id="subColor" value="#ffffff" class="input-color">
+            </div>
+            <button class="btn-primary btn-full" onclick="addSubtitle()">Ajouter Sous-titre</button>
+          </div>
+          <div class="subtitle-export" style="margin-top:12px">
+            <button class="btn-secondary btn-full" onclick="exportSubtitles('srt')">Exporter SRT</button>
+            <button class="btn-secondary btn-full" onclick="exportSubtitles('vtt')" style="margin-top:8px">Exporter VTT</button>
+          </div>
+        </div>
+
+        <!-- Audio Panel -->
+        <div class="panel" id="panel-audio">
+          <div class="panel-header">
+            <h3>Audio & Musique</h3>
+          </div>
+          <div class="audio-section">
+            <h4>Musique de Fond</h4>
+            <button class="btn-primary btn-full" onclick="openFilePicker('audio')">Ajouter un Fichier Audio</button>
+            <div class="audio-tracks" id="audioTracks">
+              <div class="empty-state small">
+                <p>Aucune piste audio ajoutée</p>
+              </div>
+            </div>
+          </div>
+          <div class="audio-section" id="audioMixSection" style="display:none">
+            <h4>Mixage Audio</h4>
+            <div class="mix-control">
+              <label>Volume Vidéo</label>
+              <input type="range" id="videoVolume" min="0" max="100" value="100" oninput="setVideoVolume(this.value)">
+              <span id="videoVolumeVal">100%</span>
+            </div>
+            <div class="mix-control">
+              <label>Volume Musique</label>
+              <input type="range" id="musicVolume" min="0" max="100" value="70" oninput="setMusicVolume(this.value)">
+              <span id="musicVolumeVal">70%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Speed Panel -->
+        <div class="panel" id="panel-speed">
+          <div class="panel-header">
+            <h3>Contrôle de Vitesse</h3>
+          </div>
+          <div class="speed-presets">
+            <button class="speed-btn" onclick="setSpeed(0.25)">0.25x</button>
+            <button class="speed-btn" onclick="setSpeed(0.5)">0.5x</button>
+            <button class="speed-btn" onclick="setSpeed(0.75)">0.75x</button>
+            <button class="speed-btn active" onclick="setSpeed(1)">1x</button>
+            <button class="speed-btn" onclick="setSpeed(1.25)">1.25x</button>
+            <button class="speed-btn" onclick="setSpeed(1.5)">1.5x</button>
+            <button class="speed-btn" onclick="setSpeed(2)">2x</button>
+            <button class="speed-btn" onclick="setSpeed(3)">3x</button>
+          </div>
+          <div class="speed-slider">
+            <label>Vitesse Personnalisée</label>
+            <input type="range" id="speedSlider" min="25" max="400" value="100" step="5" oninput="setSpeed(this.value/100)">
+            <span id="speedVal">1.00x</span>
+          </div>
+          <div class="speed-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="pitchLock" checked onchange="togglePitchLock()">
+              <span class="checkmark"></span>
+              Conserver la hauteur du son
+            </label>
+          </div>
+        </div>
+
+        <!-- Adjust Panel -->
+        <div class="panel" id="panel-adjust">
+          <div class="panel-header">
+            <h3>Ajustements Visuels</h3>
+          </div>
+          <div class="adjust-controls">
+            <div class="adjust-item">
+              <label>Luminosité</label>
+              <input type="range" id="adjBrightness" min="-100" max="100" value="0" oninput="updateAdjust()">
+              <span id="adjBrightnessVal">0</span>
+            </div>
+            <div class="adjust-item">
+              <label>Contraste</label>
+              <input type="range" id="adjContrast" min="-100" max="100" value="0" oninput="updateAdjust()">
+              <span id="adjContrastVal">0</span>
+            </div>
+            <div class="adjust-item">
+              <label>Saturation</label>
+              <input type="range" id="adjSaturation" min="-100" max="100" value="0" oninput="updateAdjust()">
+              <span id="adjSaturationVal">0</span>
+            </div>
+            <div class="adjust-item">
+              <label>Teinte</label>
+              <input type="range" id="adjHue" min="0" max="360" value="0" oninput="updateAdjust()">
+              <span id="adjHueVal">0°</span>
+            </div>
+            <div class="adjust-item">
+              <label>Flou</label>
+              <input type="range" id="adjBlur" min="0" max="20" value="0" step="0.5" oninput="updateAdjust()">
+              <span id="adjBlurVal">0</span>
+            </div>
+            <div class="adjust-item">
+              <label>Vignette</label>
+              <input type="range" id="adjVignette" min="0" max="100" value="0" oninput="updateAdjust()">
+              <span id="adjVignetteVal">0%</span>
+            </div>
+            <button class="btn-secondary btn-full" onclick="resetAdjust()">Réinitialiser</button>
+          </div>
+        </div>
+
+        <!-- Noise Reduction Panel -->
+        <div class="panel" id="panel-noise">
+          <div class="panel-header">
+            <h3>Réducteur de Bruit</h3>
+          </div>
+          <div class="noise-controls">
+            <div class="noise-info">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="0.5" fill="currentColor"/></svg>
+              <p>Le réducteur de bruit utilise des filtres audio numériques pour améliorer la qualité sonore.</p>
+            </div>
+            <div class="noise-control">
+              <label>Réduction de Bruit</label>
+              <input type="range" id="noiseReduction" min="0" max="100" value="50" oninput="updateNoise()">
+              <span id="noiseReductionVal">50%</span>
+            </div>
+            <div class="noise-control">
+              <label>Suppression des Sifflements</label>
+              <input type="range" id="noiseHiss" min="0" max="100" value="0" oninput="updateNoise()">
+              <span id="noiseHissVal">0%</span>
+            </div>
+            <div class="noise-control">
+              <label>Compresseur</label>
+              <input type="range" id="noiseCompress" min="0" max="100" value="0" oninput="updateNoise()">
+              <span id="noiseCompressVal">0%</span>
+            </div>
+            <div class="noise-control">
+              <label>Normalisation</label>
+              <input type="range" id="noiseNormalize" min="0" max="100" value="0" oninput="updateNoise()">
+              <span id="noiseNormalizeVal">0%</span>
+            </div>
+            <div class="noise-preset-btns">
+              <button class="btn-secondary" onclick="applyNoisePreset('gentle')">Doux</button>
+              <button class="btn-secondary" onclick="applyNoisePreset('moderate')">Modéré</button>
+              <button class="btn-secondary" onclick="applyNoisePreset('aggressive')">Agressif</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auto Montage Screen -->
+    <div id="automontage" class="screen">
+      <div class="editor-header">
+        <button class="btn-back" onclick="navigateTo('home')">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15,18 9,12 15,6"/></svg>
+        </button>
+        <h2 class="editor-title">Auto Montage</h2>
+        <div style="width:48px"></div>
+      </div>
+
+      <div class="automontage-content">
+        <div class="auto-upload-zone" id="autoUploadZone">
+          <svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="8" y="12" width="48" height="40" rx="4"/>
+            <polygon points="26,24 26,40 42,32"/>
+          </svg>
+          <p>Ajoutez vos vidéos ici</p>
+          <span>Minimum 2 vidéos pour un montage auto</span>
+          <button class="btn-primary" onclick="openAutoFilePicker()">Sélectionner des Vidéos</button>
+          <input type="file" id="autoFileInput" accept="video/*" multiple style="display:none" onchange="handleAutoFiles(event)">
+        </div>
+
+        <div class="auto-clip-list" id="autoClipList"></div>
+
+        <div class="auto-options" id="autoOptions" style="display:none">
+          <h3>Style de Montage</h3>
+          <div class="auto-style-grid">
+            <button class="auto-style-btn active" data-style="dynamic" onclick="selectAutoStyle('dynamic')">
+              <span class="style-icon">⚡</span>
+              <span>Dynamique</span>
+              <small>Coups rapides, transitions énergiques</small>
+            </button>
+            <button class="auto-style-btn" data-style="smooth" onclick="selectAutoStyle('smooth')">
+              <span class="style-icon">🌊</span>
+              <span>Fluide</span>
+              <small>Fondu, mouvements doux</small>
+            </button>
+            <button class="auto-style-btn" data-style="cinematic" onclick="selectAutoStyle('cinematic')">
+              <span class="style-icon">🎬</span>
+              <span>Cinématique</span>
+              <small>Effets film, ambiance sombre</small>
+            </button>
+            <button class="auto-style-btn" data-style="music" onclick="selectAutoStyle('music')">
+              <span class="style-icon">🎵</span>
+              <span>Sur Musique</span>
+              <small>Coupe sur les battements</small>
+            </button>
+            <button class="auto-style-btn" data-style="vlog" onclick="selectAutoStyle('vlog')">
+              <span class="style-icon">📱</span>
+              <span>Vlog</span>
+              <small>Style YouTube/TikTok</small>
+            </button>
+            <button class="auto-style-btn" data-style="minimal" onclick="selectAutoStyle('minimal')">
+              <span class="style-icon">◼</span>
+              <span>Minimaliste</span>
+              <small>Clean, épuré</small>
+            </button>
+          </div>
+
+          <div class="auto-settings">
+            <div class="auto-setting">
+              <label>Durée cible</label>
+              <select id="autoDuration" class="input-select">
+                <option value="15">15 secondes</option>
+                <option value="30" selected>30 secondes</option>
+                <option value="60">1 minute</option>
+                <option value="120">2 minutes</option>
+                <option value="auto">Automatique</option>
+              </select>
+            </div>
+            <div class="auto-setting">
+              <label>Ajouter sous-titres</label>
+              <label class="switch">
+                <input type="checkbox" id="autoSubtitles" checked>
+                <span class="slider-toggle"></span>
+              </label>
+            </div>
+            <div class="auto-setting">
+              <label>Filtre automatique</label>
+              <label class="switch">
+                <input type="checkbox" id="autoFilter" checked>
+                <span class="slider-toggle"></span>
+              </label>
+            </div>
+          </div>
+
+          <button class="btn-primary btn-large btn-full" id="btnGenerateAuto" onclick="generateAutoMontage()">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5,3 19,12 5,21"/></svg>
+            Générer le Montage
+          </button>
+        </div>
+
+        <div class="auto-progress" id="autoProgress" style="display:none">
+          <div class="auto-progress-circle">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="6"/>
+              <circle cx="60" cy="60" r="54" fill="none" stroke="url(#progressGrad)" stroke-width="6" stroke-dasharray="339.3" stroke-dashoffset="339.3" id="progressCircle"/>
+              <defs><linearGradient id="progressGrad"><stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#ec4899"/></linearGradient></defs>
+            </svg>
+            <span class="progress-percent" id="progressPercent">0%</span>
+          </div>
+          <p id="progressText">Analyse des clips...</p>
+        </div>
+
+        <div class="auto-result" id="autoResult" style="display:none">
+          <video id="autoResultVideo" controls playsinline></video>
+          <div class="auto-result-actions">
+            <button class="btn-primary" onclick="openInEditor()">Ouvrir dans l'Éditeur</button>
+            <button class="btn-secondary" onclick="downloadAutoResult()">Télécharger</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settings" class="screen">
+      <div class="editor-header">
+        <button class="btn-back" onclick="navigateTo('home')">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15,18 9,12 15,6"/></svg>
+        </button>
+        <h2 class="editor-title">Paramètres</h2>
+        <div style="width:48px"></div>
+      </div>
+      <div class="settings-content">
+        <div class="settings-section">
+          <h3>Général</h3>
+          <div class="setting-item">
+            <span>Qualité d'export</span>
+            <select class="input-select" id="exportQuality">
+              <option value="720">720p</option>
+              <option value="1080" selected>1080p</option>
+              <option value="1440">1440p</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <span>Format d'export</span>
+            <select class="input-select" id="exportFormat">
+              <option value="webm" selected>WebM</option>
+              <option value="mp4">MP4</option>
+            </select>
+          </div>
+        </div>
+        <div class="settings-section">
+          <h3>À propos</h3>
+          <div class="setting-item"><span>Version</span><span class="setting-val">1.0.0</span></div>
+          <div class="setting-item"><span>Développé par</span><span class="setting-val">Mobcut Team</span></div>
+        </div>
+        <div class="settings-section">
+          <h3>Liens Légaux</h3>
+          <a class="setting-link" onclick="navigateTo('legal')">Mentions Légales</a>
+          <a class="setting-link" onclick="navigateTo('privacy')">Politique de Confidentialité</a>
+          <a class="setting-link" onclick="navigateTo('terms')">Conditions d'Utilisation</a>
+          <a class="setting-link" onclick="navigateTo('admob')">Publicités AdMob</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Legal Screen -->
+    <div id="legal" class="screen">
+      <div class="editor-header">
+        <button class="btn-back" onclick="navigateTo('settings')">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15,18 9,12 15,6"/></svg>
+        </button>
+        <h2 class="editor-title">Mentions Légales</h2>
+        <div style="width:48px"></div>
+      </div>
+      <div class="legal-content">
+        <h2>Mentions Légales — Mobcut</h2>
+        <p class="legal-date">Dernière mise à jour : 18 juillet 2026</p>
+
+        <h3>1. Éditeur de l'application</h3>
+        <p>Mobcut est une application éditée par Mobcut SAS, société par actions simplifiée au capital de 10 000 euros, dont le siège social est situé au 42 Avenue des Champs-Élysées, 75008 Paris, France.</p>
+        <p><strong>RCS Paris :</strong> 987 654 321</p>
+        <p><strong>SIRET :</strong> 987 654 321 00012</p>
+        <p><strong>N° TVA Intracommunautaire :</strong> FR 12 987654321</p>
+        <p><strong>Directeur de la publication :</strong> M. Mouwaffak, PDG</p>
+
+        <h3>2. Hébergeur</h3>
+        <p>L'application est hébergée par les services cloud de Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, États-Unis.</p>
+
+        <h3>3. Propriété intellectuelle</h3>
+        <p>L'ensemble du contenu de l'application Mobcut (textes, graphismes, logos, icônes, images, sons, vidéos, logiciels) est la propriété exclusive de Mobcut SAS ou de ses partenaires et est protégé par les lois françaises et internationales relatives à la propriété intellectuelle.</p>
+        <p>Toute reproduction, représentation, modification, publication, transmission ou dénaturation du contenu de l'application, par quelque moyen que ce soit, est interdite sans autorisation préalable écrite.</p>
+
+        <h3>4. Données personnelles</h3>
+        <p>Mobcut SAS collects et traite des données personnelles dans le cadre de l'utilisation de l'application. Pour plus d'informations, veuillez consulter notre <a onclick="navigateTo('privacy')" class="link-inline">Politique de Confidentialité</a>.</p>
+
+        <h3>5. Cookies et technologies similaires</h3>
+        <p>L'application peut utiliser des cookies et des technologies similaires pour améliorer l'expérience utilisateur et fournir des services publicitaires. Conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi Informatique et Libertés, vous disposez d'un droit d'opposition et d'un droit de limitation du traitement concernant ces technologies.</p>
+
+        <h3>6. Limitation de responsabilité</h3>
+        <p>Mobcut SAS s'efforce de fournir des informations aussi précises que possible sur l'application. Toutefois, elle ne pourra être tenue responsable des omissions, des inexactitudes et des carences dans la mise à jour.</p>
+        <p>L'application est fournie "en l'état" sans garantie d'aucune sorte. Mobcut SAS ne garantit pas que l'application sera exempte d'erreurs ou d'interruptions.</p>
+
+        <h3>7. Droit applicable</h3>
+        <p>Les présentes mentions légales sont régies par le droit français. En cas de litige, les tribunaux compétents de Paris seront seuls compétents.</p>
+
+        <h3>8. Contact</h3>
+        <p>Pour toute question relative aux présentes mentions légales, vous pouvez nous contacter :</p>
+        <p>Email : legal@mobcut.app<br>Adresse : 42 Avenue des Champs-Élysées, 75008 Paris, France</p>
+      </div>
+    </div>
+
+    <!-- Privacy Screen -->
+    <div id="privacy" class="screen">
+      <div class="editor-header">
+        <button class="btn-back" onclick="navigateTo('settings')">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15,18 9,12 15,6"/></svg>
+        </button>
+        <h2 class="editor-title">Confidentialité</h2>
+        <div style="width:48px"></div>
+      </div>
+      <div class="legal-content">
+        <h2>Politique de Confidentialité — Mobcut</h2>
+        <p class="legal-date">Dernière mise à jour : 18 juillet 2026</p>
+
+        <h3>1. Responsable du traitement</h3>
+        <p>Le responsable du traitement des données personnelles est Mobcut SAS, 42 Avenue des Champs-Élysées, 75008 Paris, France.</p>
+
+        <h3>2. Données collectées</h3>
+        <p>Dans le cadre de l'utilisation de Mobcut, nous pouvons collecter les données suivantes :</p>
+        <ul>
+          <li><strong>Données d'identification :</strong> nom, adresse email, nom d'utilisateur</li>
+          <li><strong>Données d'utilisation :</strong> fonctionnalités utilisées, fréquence d'utilisation, durée de session</li>
+          <li><strong>Données techniques :</strong> type d'appareil, système d'exploitation, identifiant unique de l'appareil</li>
+          <li><strong>Contenu multimédia :</strong> vidéos, images et fichiers audio que vous importez (ces fichiers restent stockés localement sur votre appareil)</li>
+          <li><strong>Données de localisation :</strong> uniquement si vous y consentez explicitement</li>
+        </ul>
+
+        <h3>3. Finalités du traitement</h3>
+        <p>Vos données sont traitées pour les finalités suivantes :</p>
+        <ul>
+          <li>Fourniture et amélioration des services de l'application</li>
+          <li>Personnalisation de votre expérience utilisateur</li>
+          <li>Publicités ciblées via Google AdMob (voir section dédiée)</li>
+          <li>Statistiques d'utilisation anonymisées</li>
+          <li>Prévention de la fraude et sécurité</li>
+          <li>Communication relative à votre compte</li>
+        </ul>
+
+        <h3>4. Base légale du traitement</h3>
+        <p>Le traitement de vos données est fondé sur :</p>
+        <ul>
+          <li>Votre consentement (articles 6.1.a du RGPD)</li>
+          <li>L'exécution du contrat de service (article 6.1.b du RGPD)</li>
+          <li>Notre intérêt légitime à améliorer nos services (article 6.1.f du RGPD)</li>
+        </ul>
+
+        <h3>5. Durée de conservation</h3>
+        <p>Vos données personnelles sont conservées pour la durée nécessaire aux finalités pour lesquelles elles ont été collectées, et au maximum :</p>
+        <ul>
+          <li>Données de compte : pendant toute la durée de votre inscription + 3 ans</li>
+          <li>Données d'utilisation : 25 mois</li>
+          <li>Données publicitaires : 13 mois</li>
+        </ul>
+
+        <h3>6. Vos droits</h3>
+        <p>Conformément au RGPD, vous disposez des droits suivants :</p>
+        <ul>
+          <li><strong>Droit d'accès</strong> (article 15) : obtenir une copie de vos données</li>
+          <li><strong>Droit de rectification</strong> (article 16) : corriger des données inexactes</li>
+          <li><strong>Droit à l'effacement</strong> (article 17) : demander la suppression de vos données</li>
+          <li><strong>Droit à la limitation</strong> (article 18) : limiter le traitement de vos données</li>
+          <li><strong>Droit à la portabilité</strong> (article 20) : recevoir vos données dans un format structuré</li>
+          <li><strong>Droit d'opposition</strong> (article 21) : vous opposer au traitement de vos données</li>
+        </ul>
+        <p>Pour exercer ces droits, contactez-nous à : privacy@mobcut.app</p>
+
+        <h3>7. Sécurité des données</h3>
+        <p>Mobcut SAS met en œuvre toutes les mesures techniques et organisationnelles nécessaires pour assurer la sécurité de vos données personnelles, incluant le chiffrement, l'accès restreint et les audits réguliers.</p>
+
+        <h3>8. Transferts hors UE</h3>
+        <p>Certains de nos prestataires peuvent être situés en dehors de l'Union européenne. Dans ce cas, nous nous assurons que des garanties appropriées sont mises en place (clauses contractuelles types, adequacy decisions).</p>
+
+        <h3>9. Contact</h3>
+        <p>Pour toute question sur la confidentialité : privacy@mobcut.app ou DPO, 42 Avenue des Champs-Élysées, 75008 Paris.</p>
+      </div>
+    </div>
+
+    <!-- Terms Screen -->
+    <div id="terms" class="screen">
+      <div class="editor-header">
+        <button class="btn-back" onclick="navigateTo('settings')">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15,18 9,12 15,6"/></svg>
+        </button>
+        <h2 class="editor-title">Conditions d'Utilisation</h2>
+        <div style="width:48px"></div>
+      </div>
+      <div class="legal-content">
+        <h2>Conditions Générales d'Utilisation — Mobcut</h2>
+        <p class="legal-date">Dernière mise à jour : 18 juillet 2026</p>
+
+        <h3>1. Objet</h3>
+        <p>Les présentes Conditions Générales d'Utilisation (CGU) ont pour objet de définir les modalités et conditions dans lesquelles Mobcut SAS met à disposition de ses utilisateurs l'application mobile Mobcut, ainsi que les droits et obligations des parties dans ce cadre.</p>
+
+        <h3>2. Acceptation des CGU</h3>
+        <p>L'utilisation de l'application Mobcut implique l'acceptation sans réserve des présentes CGU. Si vous n'acceptez pas ces conditions, veuillez ne pas utiliser l'application.</p>
+
+        <h3>3. Description des services</h3>
+        <p>Mobcut est une application de montage vidéo offrant les fonctionnalités suivantes :</p>
+        <ul>
+          <li>Montage et édition de vidéos</li>
+          <li>Génération automatique de sous-titres</li>
+          <li>Application de filtres esthétiques</li>
+          <li>Ajout de transitions et effets</li>
+          <li>Ajout de musique et mixage audio</li>
+          <li>Réduction de bruit audio</li>
+          <li>Montage automatique assisté par IA</li>
+          <li>Exportation dans divers formats</li>
+        </ul>
+
+        <h3>4. Conditions d'utilisation</h3>
+        <p>L'application est accessible gratuitement, avec des fonctionnalités premium disponibles via abonnement ou achat intégré.</p>
+        <p>Vous vous engagez à :</p>
+        <ul>
+          <li>Ne pas utiliser l'application à des fins illégales</li>
+          <li>Ne pas reproduire ou redistribuer le contenu protégé</li>
+          <li>Ne pas tenter de contourner les mesures de sécurité</li>
+          <li>Ne pas perturber le fonctionnement de l'application</li>
+        </ul>
+
+        <h3>5. Propriété intellectuelle</h3>
+        <p>L'application et son contenu sont la propriété de Mobcut SAS. Les vidéos et contenus que vous créez avec l'application vous appartiennent. Mobcut SAS ne revendique aucun droit de propriété sur votre contenu.</p>
+
+        <h3>6. Responsabilité</h3>
+        <p>Mobcut SAS ne saurait garantir la continuité du service ni l'absence d'erreurs. Sa responsabilité ne saurait être engagée pour tout dommage résultant de l'utilisation de l'application.</p>
+
+        <h3>7. Modifications</h3>
+        <p>Mobcut SAS se réserve le droit de modifier les présentes CGU à tout moment. Les utilisateurs seront informés des changements substantiels.</p>
+
+        <h3>8. Droit applicable</h3>
+        <p>Les présentes CGU sont régies par le droit français. Tout litige sera soumis aux tribunaux compétents de Paris.</p>
+      </div>
+    </div>
+
+    <!-- AdMob Screen -->
+    <div id="admob" class="screen">
+      <div class="editor-header">
+        <button class="btn-back" onclick="navigateTo('settings')">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15,18 9,12 15,6"/></svg>
+        </button>
+        <h2 class="editor-title">Publicités AdMob</h2>
+        <div style="width:48px"></div>
+      </div>
+      <div class="legal-content">
+        <h2>Informations sur les Publicités — Google AdMob</h2>
+        <p class="legal-date">Dernière mise à jour : 18 juillet 2026</p>
+
+        <h3>1. Utilisation de Google AdMob</h3>
+        <p>Mobcut utilise Google AdMob, un service de publicité fourni par Google LLC, pour afficher des publicités au sein de l'application. Google AdMob utilise des cookies et des identifiants publicitaires pour personnaliser les annonces affichées.</p>
+
+        <h3>2. Données collectées par Google AdMob</h3>
+        <p>Google AdMob peut collecter et traiter les données suivantes :</p>
+        <ul>
+          <li><strong>Identifiant publicitaire de l'appareil :</strong> GAID (Google Advertising ID) sur Android, IDFA sur iOS</li>
+          <li><strong>Données de l'appareil :</strong> modèle, fabricant, système d'exploitation, taille de l'écran</li>
+          <li><strong>Données réseau :</strong> type de connexion, opérateur</li>
+          <li><strong>Données de localisation :</strong> uniquement avec votre consentement explicite</li>
+          <li><strong>Interactions publicitaires :</strong> impressions, clics, conversions</li>
+          <li><strong>Données d'installation :</strong> source d'installation de l'application</li>
+        </ul>
+
+        <h3>3. Utilisation des données</h3>
+        <p>Google utilise ces données pour :</p>
+        <ul>
+          <li>Afficher des publicités personnalisées</li>
+          <li>Mesurer la performance des campagnes publicitaires</li>
+          <li>Prévenir la fraude publicitaire</li>
+          <li>Améliorer les services publicitaires</li>
+        </ul>
+
+        <h3>4. Consentement publicitaire</h3>
+        <p>Conformément aux réglementations en vigueur (RGPD, ePrivacy), Mobcut vous demande votre consentement avant d'afficher des publicités personnalisées. Vous pouvez à tout moment :</p>
+        <ul>
+          <li>Retirer votre consentement via les paramètres de l'application</li>
+          <li>Réinitialiser votre identifiant publicitaire dans les paramètres de votre appareil</li>
+          <li>Activer la limitation du suivi publicitaire dans les paramètres de confidentialité de votre appareil</li>
+        </ul>
+
+        <h3>5. Types de publicités affichées</h3>
+        <p>Mobcut peut afficher les types de publicités suivants :</p>
+        <ul>
+          <li><strong>Bannières :</strong> affichées en bas ou en haut de l'écran</li>
+          <li><strong>Interstitielles :</strong> affichées entre les actions de l'utilisateur</li>
+          <li><strong>Récompensées :</strong> publicités optionnelles en échange de fonctionnalités</li>
+          <li><strong>Natives :</strong> publicités intégrées au contenu de l'application</li>
+        </ul>
+
+        <h3>6. Publicités non personnalisées</h3>
+        <p>Si vous choisissez de ne pas consentir à la personnalisation, des publicités non personnalisées seront affichées. Ces publicités sont basées sur le contexte de l'application plutôt que sur votre profil.</p>
+
+        <h3>7. Fournisseurs publicitaires tiers</h3>
+        <p>En plus de Google AdMob, Mobcut peut travailler avec les fournisseurs publicitaires suivants :</p>
+        <ul>
+          <li>Google Ad Manager</li>
+          <li>Meta Audience Network</li>
+          <li>Unity Ads</li>
+          <li>AppLovin</li>
+        </ul>
+        <p>Ces fournisseurs ont leurs propres politiques de confidentialité que vous pouvez consulter sur leurs sites respectifs.</p>
+
+        <h3>8. Désactivation de la publicité</h3>
+        <p>Vous pouvez désactiver les publicités personnalisées en :</p>
+        <ul>
+          <li>Allant dans Paramètres > Publicités de l'application</li>
+          <li>Désactivant l'option "Publicités personnalisées"</li>
+          <li>Ou en souscrivant à Mobcut Premium qui supprime toutes les publicités</li>
+        </ul>
+
+        <h3>9. Contact</h3>
+        <p>Pour toute question concernant les publicités : ads@mobcut.app</p>
+        <p>Pour en savoir plus sur Google AdMob : <a href="https://support.google.com/admob" target="_blank" rel="noopener" class="link-inline">https://support.google.com/admob</a></p>
+      </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div id="exportModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Exporter la Vidéo</h3>
+          <button class="btn-close" onclick="closeModal('exportModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="export-options">
+            <div class="export-setting">
+              <label>Format</label>
+              <select id="exportFormatModal" class="input-select">
+                <option value="webm">WebM (Recommandé)</option>
+                <option value="mp4">MP4</option>
+                <option value="gif">GIF</option>
+              </select>
+            </div>
+            <div class="export-setting">
+              <label>Qualité</label>
+              <select id="exportQualityModal" class="input-select">
+                <option value="480">480p — Légère</option>
+                <option value="720">720p — Standard</option>
+                <option value="1080" selected>1080p — Haute</option>
+              </select>
+            </div>
+            <div class="export-setting">
+              <label>FPS</label>
+              <select id="exportFps" class="input-select">
+                <option value="24">24 fps</option>
+                <option value="30" selected>30 fps</option>
+                <option value="60">60 fps</option>
+              </select>
+            </div>
+          </div>
+          <div class="export-progress" id="exportProgress" style="display:none">
+            <div class="progress-bar">
+              <div class="progress-fill" id="exportProgressFill"></div>
+            </div>
+            <p id="exportStatus">Exportation en cours...</p>
+          </div>
+          <button class="btn-primary btn-large btn-full" onclick="startExport()" id="btnStartExport">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Lancer l'Exportation
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="nav-btn active" data-tab="home" onclick="navigateTo('home')">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Accueil</span>
+      </button>
+      <button class="nav-btn" data-tab="editor" onclick="navigateTo('editor')">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2"/><polygon points="10,8 10,16 16,12"/></svg>
+        <span>Éditeur</span>
+      </button>
+      <button class="nav-btn" data-tab="automontage" onclick="navigateTo('automontage')">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <span>Auto</span>
+      </button>
+      <button class="nav-btn" data-tab="settings" onclick="navigateTo('settings')">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        <span>Paramètres</span>
+      </button>
+    </nav>
+
+    <!-- Hidden file inputs -->
+    <input type="file" id="videoFileInput" accept="video/*" style="display:none" onchange="handleVideoFile(event)">
+    <input type="file" id="audioFileInput" accept="audio/*" style="display:none" onchange="handleAudioFile(event)">
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/transitions.js"></script>
+  <script src="js/subtitles.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/automontage.js"></script>
+</body>
+</html>
